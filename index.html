@@ -24,8 +24,9 @@
     textarea { resize: vertical }
     footer { display: flex; gap: 10px; margin-top: 24px }
     #resultado { margin-top: 18px }
-    form button, #copiar { flex: 1 }
-    form button {
+    footer button {
+      flex: 1;
+      --sombra: 23 69 182;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -37,13 +38,16 @@
       background: linear-gradient(110deg, #235bda, #1745b6);
       color: white;
       font: 650 16px/1.4 system-ui, sans-serif;
-      box-shadow: 0 5px 12px #1745b62e;
+      box-shadow: 0 5px 12px rgb(var(--sombra) / 18%);
       cursor: pointer;
       transition: transform .15s, box-shadow .15s;
     }
-    form button:hover { box-shadow: 0 6px 16px #1745b644 }
-    form button:active { transform: scale(.98); box-shadow: none }
-    #copiar { background: #087954 }
+    footer button:hover { box-shadow: 0 6px 16px rgb(var(--sombra) / 27%) }
+    footer button:active { transform: scale(.98); box-shadow: none }
+    #copiar {
+      --sombra: 5 104 73;
+      background: linear-gradient(110deg, #08815b, #056849);
+    }
     #mensaje { background: #edf9f1; border-color: #bee4cd; font-size: 15px; line-height: 1.55 }
     #estado { margin: 12px 0 0; color: #086644; font-weight: 600 }
     #estado:empty { display: none }
@@ -154,7 +158,15 @@
       <p>Revisa el texto y cópialo para pegarlo en WhatsApp.</p>
       <textarea id="mensaje" aria-labelledby="titulo-mensaje" rows="13" readonly></textarea>
 
-      <footer><button id="copiar">Copiar mensaje</button></footer>
+      <footer>
+        <button id="copiar" type="button">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+            <path d="M15 5V4.5A2.5 2.5 0 0 0 12.5 2h-8A2.5 2.5 0 0 0 2 4.5v8A2.5 2.5 0 0 0 4.5 15H5"/>
+          </svg>
+          Copiar mensaje
+        </button>
+      </footer>
       <p id="estado" role="status"></p>
     </section>
     <noscript>Abre el archivo en un navegador con JavaScript activado para generar el reporte.</noscript>
