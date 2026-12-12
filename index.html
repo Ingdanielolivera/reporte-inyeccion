@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte diario de inyección</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #eef3fa; color: #17294a; font: 16px/1.45 system-ui,sans-serif }
+    main { width: min(100%, 590px); margin: auto; padding: clamp(12px,4vw,28px) }
+    header { padding: 12px 3px 20px }
+    small { color: #2355bd; font-weight: 750; letter-spacing: .13em; font-size: 12px }
+    h1 { font-size: clamp(25px,6vw,34px); letter-spacing: -.045em; margin: 3px 0 0 }
+    #maquinas section { border-top: 2px dashed #c9d6e9; margin-top: 26px; padding-top: 22px }
+    #maquinas label:first-child { color: #194fb9; font-size: 18px; margin-top: 0 }
+    #maquinas input[data-maquina] { background: #f1f6ff; border-color: #8eafe9 }
+    form, #resultado { background: white; border-radius: 21px; padding: clamp(17px,5vw,28px); box-shadow: 0 8px 30px #203c7310; border: 1px solid #dde5f1 }
+    h2 { margin: 0; font-size: 23px; letter-spacing: -.03em }
+    p { font-size: 14px; margin: 4px 0 21px; color: #52647e }
+    label { display: block; font-size: 15px; font-weight: 650; margin: 16px 0 0 }
+    input, textarea { display: block; margin-top: 6px; width: 100%; min-width: 0; border: 1px solid #bccbe0; border-radius: 11px; background: #fafcff; padding: 12px; font: 400 16px/1.45 system-ui,sans-serif; color: #14274a; min-height: 49px }
+    input::placeholder, textarea::placeholder { color: #718199; opacity: 1 }
+    :focus-visible { outline: 3px solid #82afff; outline-offset: 2px }
+    textarea { resize: vertical }
+    footer { display: flex; gap: 10px; margin-top: 24px }
+    #resultado { margin-top: 18px }
+    form button, #copiar { flex: 1 }
+    form button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #235bda, #1745b6);
+      color: white;
+      font: 650 16px/1.4 system-ui, sans-serif;
+      box-shadow: 0 5px 12px #1745b62e;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    form button:hover { box-shadow: 0 6px 16px #1745b644 }
+    form button:active { transform: scale(.98); box-shadow: none }
+    #copiar { background: #087954 }
+    #mensaje { background: #edf9f1; border-color: #bee4cd; font-size: 15px; line-height: 1.55 }
+    #estado { margin: 12px 0 0; color: #086644; font-weight: 600 }
+    #estado:empty { display: none }
+    @media(max-width: 370px) { footer button { padding: 12px 8px; font-size: 14px } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>REPORTE DIARIO</small>
+      <h1>Inyección</h1>
+    </header>
+
+    <form id="reporte">
+      <section id="datos">
+        <h2 tabindex="-1">Datos del turno</h2>
+        <p>Llena los campos en orden y genera el mensaje al final.</p>
+        <label>Fecha
+          <input type="date" id="fecha" data-label="Fecha">
+        </label>
+        <label>Turno
+          <input data-label="Turno" placeholder="Ej. Noche" list="turnos">
+        </label>
+        <datalist id="turnos">
+          <option value="Mañana"></option>
+          <option value="Tarde"></option>
+          <option value="Noche"></option>
+        </datalist>
+        <label>Operador
+          <input data-label="Operador" placeholder="Ej. Carlos Pérez" autocomplete="name">
+        </label>
+
+      </section>
+      <div id="maquinas">
+        <section>
+          <label>MÁQUINA
+            <input placeholder="Ej. INY-05" data-maquina>
+          </label>
+          <label>Referencia
+            <input placeholder="Ej. REF-120" data-label="Referencia">
+          </label>
+          <label>Malas
+            <input placeholder="Ej. 12" data-label="Malas" inputmode="numeric">
+          </label>
+          <label>Torta
+            <input placeholder="Ej. 1,5" data-label="Torta" inputmode="decimal">
+          </label>
+          <label>Contaminadas
+            <input placeholder="Ej. 3" data-label="Contaminadas" inputmode="decimal">
+          </label>
+          <label>Barrido
+            <input placeholder="Ej. 0" data-label="Barrido" inputmode="decimal">
+          </label>
+          <label>% PNC
+            <input placeholder="Ej. 2,5" data-label="% PNC" inputmode="decimal">
+          </label>
+          <label>Cavidades anuladas
+            <input placeholder="Ej. 2 y 4" data-label="Cavidades anuladas">
+          </label>
+          <label>OBSERVACIONES
+            <textarea placeholder="Anota las novedades de esta máquina" data-label="OBSERVACIONES" rows="2"></textarea>
+          </label>
+
+        </section>
+        <section>
+          <label>MÁQUINA
+            <input placeholder="Ej. INY-06" data-maquina>
+          </label>
+          <label>Referencia
+            <input placeholder="Ej. REF-120" data-label="Referencia">
+          </label>
+          <label>Malas
+            <input placeholder="Ej. 12" data-label="Malas" inputmode="numeric">
+          </label>
+          <label>Torta
+            <input placeholder="Ej. 1,5" data-label="Torta" inputmode="decimal">
+          </label>
+          <label>Contaminadas
+            <input placeholder="Ej. 3" data-label="Contaminadas" inputmode="decimal">
+          </label>
+          <label>Barrido
+            <input placeholder="Ej. 0" data-label="Barrido" inputmode="decimal">
+          </label>
+          <label>% PNC
+            <input placeholder="Ej. 2,5" data-label="% PNC" inputmode="decimal">
+          </label>
+          <label>Cavidades anuladas
+            <input placeholder="Ej. 2 y 4" data-label="Cavidades anuladas">
+          </label>
+          <label>OBSERVACIONES
+            <textarea placeholder="Anota las novedades de esta máquina" data-label="OBSERVACIONES" rows="2"></textarea>
+          </label>
+
+        </section>
+      </div>
+      <footer>
+        <button type="submit">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3Z"/>
+            <path d="M8 8h8M8 13h5"/>
+          </svg>
+          Generar mensaje
+        </button>
+      </footer>
+    </form>
+    <section id="resultado" hidden>
+      <h2 tabindex="-1" id="titulo-mensaje">Mensaje para WhatsApp</h2>
+      <p>Revisa el texto y cópialo para pegarlo en WhatsApp.</p>
+      <textarea id="mensaje" aria-labelledby="titulo-mensaje" rows="13" readonly></textarea>
+
+      <footer><button id="copiar">Copiar mensaje</button></footer>
+      <p id="estado" role="status"></p>
+    </section>
+    <noscript>Abre el archivo en un navegador con JavaScript activado para generar el reporte.</noscript>
+  </main>
+  <script>
+    const form = document.querySelector('#reporte');
+    const resultado = document.querySelector('#resultado');
+    const fecha = document.querySelector('#fecha');
+    const maquinas = document.querySelector('#maquinas');
+    const mensaje = document.querySelector('#mensaje');
+    const estado = document.querySelector('#estado');
+
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    fecha.value = `${hoy.getFullYear()}-${mes}-${dia}`;
+
+    function lineasDeCampos(contenedor) {
+      return Array.from(contenedor.querySelectorAll('[data-label]'), campo => {
+        const valor = campo.type === 'date'
+          ? campo.value.split('-').reverse().join('/')
+          : campo.value.trim();
+        return `${campo.dataset.label}: ${valor}`.trimEnd();
+      });
+    }
+
+    function generarMensaje() {
+      const encabezado = [
+        'REPORTE DIARIO INYECCIÓN',
+        '',
+        ...lineasDeCampos(document.querySelector('#datos'))
+      ].join('\n');
+
+      const bloques = Array.from(maquinas.querySelectorAll('section'), bloque => {
+        const maquina = bloque.querySelector('[data-maquina]').value.trim();
+        const titulo = ['MÁQUINA', maquina].filter(Boolean).join(' ');
+        return [titulo, ...lineasDeCampos(bloque)].join('\n');
+      });
+
+      mensaje.value = [encabezado, bloques.join('\n\n‐----------------\n')].join('\n\n');
+      estado.textContent = '';
+    }
+
+    form.addEventListener('submit', evento => {
+      evento.preventDefault();
+      generarMensaje();
+      resultado.hidden = false;
+      mensaje.scrollTop = 0;
+      resultado.scrollIntoView({block: 'start'});
+    });
+
+    form.addEventListener('input', () => {
+      if (!resultado.hidden) generarMensaje();
+    });
+
+    document.querySelector('#copiar').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mensaje.value);
+        estado.textContent = 'Mensaje copiado. Ya puedes pegarlo en WhatsApp.';
+      } catch {
+        mensaje.focus();
+        mensaje.select();
+        mensaje.setSelectionRange(0, mensaje.value.length);
+
+        let copiado = false;
+        try {
+          copiado = document.execCommand('copy');
+        } catch {
+          // El texto queda seleccionado para copiarlo manualmente.
+        }
+
+        estado.textContent = copiado
+          ? 'Mensaje copiado. Ya puedes pegarlo en WhatsApp.'
+          : 'El mensaje está seleccionado. Usa la opción Copiar de tu dispositivo.';
+      }
+    });
+  </script>
+</body>
+</html>
